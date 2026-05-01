@@ -3,1516 +3,477 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forex Mastery Blueprint — From Beginner to Profitable Trader</title>
-    <meta name="description" content="Premium Forex trading course covering Price Action, Smart Money Concepts, Psychology, Risk Management, and complete trading strategies from beginner to professional.">
+    <title>Forex Mastery Blueprint — Master Forex Trading | Premium Course</title>
+    <meta name="description" content="Master Forex trading with the Forex Mastery Blueprint. Learn Price Action, Smart Money Concepts, Risk Management, and proven trading strategies. Go from beginner to profitable trader.">
+    <meta name="keywords" content="forex course, forex trading, price action, smart money concepts, trading psychology, risk management, forex blueprint">
+    <meta name="author" content="Forex Mastery Blueprint">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Forex Mastery Blueprint — From Beginner to Profitable Trader">
+    <meta property="og:description" content="The only forex course you'll ever need. Price Action, SMC, Psychology & Execution — all in one premium blueprint.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <link rel="stylesheet" href="sales.css">
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loading-content">
-            <div class="loading-icon">📊</div>
-            <h2>Forex Mastery Blueprint</h2>
-            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
-            <p>Loading your premium course...</p>
-        </div>
-    </div>
-
-    <!-- Sidebar Navigation -->
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <div class="logo">
-                <span class="logo-icon">📊</span>
-                <span class="logo-text">FMB</span>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <span class="brand-icon">📊</span>
+                <span class="brand-text">Forex Mastery<span class="brand-highlight"> Blueprint</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#curriculum" class="nav-link">Curriculum</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQ</a>
             </div>
-            <button class="sidebar-close" id="sidebarClose">✕</button>
-        </div>
-        <div class="sidebar-nav">
-            <a href="#cover" class="nav-item active" data-section="cover">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-label">Home</span>
-            </a>
-            <a href="#section1" class="nav-item" data-section="section1">
-                <span class="nav-icon">🏛</span>
-                <span class="nav-label">Forex Fundamentals</span>
-                <span class="nav-badge">1</span>
-            </a>
-            <a href="#section2" class="nav-item" data-section="section2">
-                <span class="nav-icon">📊</span>
-                <span class="nav-label">Market Structure</span>
-                <span class="nav-badge">2</span>
-            </a>
-            <a href="#section3" class="nav-item" data-section="section3">
-                <span class="nav-icon">🕯</span>
-                <span class="nav-label">Candlestick Mastery</span>
-                <span class="nav-badge">3</span>
-            </a>
-            <a href="#section4" class="nav-item" data-section="section4">
-                <span class="nav-icon">🧠</span>
-                <span class="nav-label">Smart Money (SMC)</span>
-                <span class="nav-badge">4</span>
-            </a>
-            <a href="#section5" class="nav-item" data-section="section5">
-                <span class="nav-icon">📈</span>
-                <span class="nav-label">Technical Indicators</span>
-                <span class="nav-badge">5</span>
-            </a>
-            <a href="#section6" class="nav-item" data-section="section6">
-                <span class="nav-icon">🎯</span>
-                <span class="nav-label">Trading Strategies</span>
-                <span class="nav-badge">6</span>
-            </a>
-            <a href="#section7" class="nav-item" data-section="section7">
-                <span class="nav-icon">🛡</span>
-                <span class="nav-label">Risk Management</span>
-                <span class="nav-badge">7</span>
-            </a>
-            <a href="#section8" class="nav-item" data-section="section8">
-                <span class="nav-icon">💭</span>
-                <span class="nav-label">Trading Psychology</span>
-                <span class="nav-badge">8</span>
-            </a>
-            <a href="#section9" class="nav-item" data-section="section9">
-                <span class="nav-icon">📓</span>
-                <span class="nav-label">Trading Journal</span>
-                <span class="nav-badge">9</span>
-            </a>
-            <a href="#section10" class="nav-item" data-section="section10">
-                <span class="nav-icon">🔬</span>
-                <span class="nav-label">Backtesting</span>
-                <span class="nav-badge">10</span>
-            </a>
-        </div>
-        <div class="sidebar-footer">
-            <div class="progress-tracker">
-                <div class="progress-label">Course Progress</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-                </div>
-                <div class="progress-text" id="progressText">0% Complete</div>
-            </div>
+            <button class="nav-cta" onclick="scrollToPricing()">Get Instant Access</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- Mobile Header -->
-    <header class="mobile-header" id="mobileHeader">
-        <button class="menu-btn" id="menuBtn">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="mobile-logo">📊 Forex Mastery Blueprint</div>
-        <div class="mobile-progress" id="mobileProgress">0%</div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="main-content" id="mainContent">
-
-        <!-- COVER PAGE -->
-        <section class="page cover-page" id="cover">
-            <div class="cover-bg">
-                <div class="cover-particles" id="coverParticles"></div>
-                <div class="cover-grid"></div>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-particles" id="heroParticles"></div>
+            <div class="hero-glow"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                🔥 PREMIUM EDITION 2026 — LIMITED TIME OFFER
             </div>
-            <div class="cover-content">
-                <div class="cover-badge">PREMIUM EDITION • 2026</div>
-                <h1 class="cover-title">
-                    <span class="title-line">FOREX</span>
-                    <span class="title-line gold">MASTERY</span>
-                    <span class="title-line">BLUEPRINT</span>
-                </h1>
-                <p class="cover-subtitle">From Beginner to Profitable Trader</p>
-                <div class="cover-tags">
-                    <span class="tag">Price Action</span>
-                    <span class="tag">SMC</span>
-                    <span class="tag">Psychology</span>
-                    <span class="tag">Execution</span>
-                </div>
-                <div class="cover-quote">
-                    <p>"The market is a device for transferring money from the impatient to the patient."</p>
-                    <span>— Warren Buffett</span>
-                </div>
-                <a href="#section1" class="cover-cta">
-                    <span>Begin Your Journey</span>
+            <h1 class="hero-title">
+                <span class="title-line">FOREX</span>
+                <span class="title-line gold">MASTERY</span>
+                <span class="title-line">BLUEPRINT</span>
+            </h1>
+            <p class="hero-subtitle">The Complete A-Z Guide to Becoming a Profitable Forex Trader</p>
+            <p class="hero-desc">Master Price Action, Smart Money Concepts, Risk Management & Trading Psychology — all in one premium, actionable blueprint.</p>
+            <div class="hero-actions">
+                <button class="btn-primary btn-glow" onclick="scrollToPricing()">
+                    <span>Get Instant Access</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <a href="#curriculum" class="btn-secondary">
+                    <span>View Curriculum</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
                 </a>
-                <div class="cover-stats">
-                    <div class="stat-item">
-                        <div class="stat-number" data-target="10">0</div>
-                        <div class="stat-label">Chapters</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-target="5">0</div>
-                        <div class="stat-label">Strategies</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-target="50">0</div>
-                        <div class="stat-label">Chart Examples</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-target="4">0</div>
-                        <div class="stat-label">Journal Templates</div>
-                    </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-value" data-target="10">0</span>
+                    <span class="stat-name">Chapters</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-value" data-target="5">0</span>
+                    <span class="stat-name">Strategies</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-value" data-target="50">0</span>
+                    <span class="stat-name">Chart Examples</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-value" data-target="100">0</span>
+                    <span class="stat-name">Pages</span>
                 </div>
             </div>
-            <div class="scroll-indicator">
-                <span>Scroll to explore</span>
-                <div class="scroll-arrow"></div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Social Proof Bar -->
+    <section class="proof-bar">
+        <div class="proof-container">
+            <div class="proof-item">
+                <span class="proof-number">500+</span>
+                <span class="proof-text">Traders Enrolled</span>
             </div>
-        </section>
-
-        <!-- SECTION 1: FOREX FUNDAMENTALS -->
-        <section class="page section-page" id="section1">
-            <div class="section-header">
-                <div class="section-number">01</div>
-                <h2 class="section-title">Forex Fundamentals</h2>
-                <p class="section-desc">Before you can master the game, you must understand the playing field.</p>
-                <div class="section-divider"></div>
+            <div class="proof-item">
+                <span class="proof-number">⭐ 4.9</span>
+                <span class="proof-text">Average Rating</span>
             </div>
+            <div class="proof-item">
+                <span class="proof-number">10+</span>
+                <span class="proof-text">Countries</span>
+            </div>
+            <div class="proof-item">
+                <span class="proof-number">24/7</span>
+                <span class="proof-text">Lifetime Access</span>
+            </div>
+        </div>
+    </section>
 
-            <div class="content-grid">
-                <!-- What is Forex -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header">
-                        <h3>💡 What is Forex?</h3>
+    <!-- Problem Statement -->
+    <section class="problem-section" id="problem">
+        <div class="section-container">
+            <div class="problem-header">
+                <span class="section-badge">THE PROBLEM</span>
+                <h2 class="section-title">Why 95% of Forex Traders <span class="red-text">Fail</span></h2>
+                <p class="section-desc">Most traders lose money because they lack a structured approach. They jump between strategies, ignore risk management, and let emotions control their decisions.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">🎰</div>
+                    <h3>No Strategy</h3>
+                    <p>Trading on gut feeling and random YouTube tips without a proven, backtested system.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <h3>Poor Risk Management</h3>
+                    <p>Risking too much per trade, no stop losses, and blowing accounts over and over again.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🧠</div>
+                    <h3>Emotional Trading</h3>
+                    <p>FOMO, revenge trading, and greed destroying discipline and wiping out profits.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📚</div>
+                    <h3>Information Overload</h3>
+                    <p>Drowning in contradictory information from dozens of sources without a clear path.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution / Features -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <span class="section-badge">THE SOLUTION</span>
+            <h2 class="section-title">Everything You Need in <span class="gold-text">One Blueprint</span></h2>
+            <p class="section-desc">A complete, structured roadmap that takes you from confused beginner to confident, profitable trader.</p>
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🏛</span>
                     </div>
-                    <div class="card-body">
-                        <p><strong>Forex</strong> (Foreign Exchange) is the <span class="highlight">largest financial market in the world</span> — with a daily trading volume exceeding <span class="gold-text">$7.5 trillion</span>.</p>
-                        <div class="info-box">
-                            <div class="info-icon">💰</div>
-                            <div class="info-content">
-                                <strong>Think of it this way:</strong> Imagine you're traveling from India to the USA. You exchange INR for USD at the airport. That simple exchange? That's forex. Now imagine millions of banks, institutions, and traders doing the same thing — with massive amounts — every second, 24 hours a day.
-                            </div>
+                    <h3>Forex Fundamentals</h3>
+                    <p>Understand currency pairs, pips, lots, leverage, and market sessions from the ground up.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">📊</span>
+                    </div>
+                    <h3>Market Structure</h3>
+                    <p>Master trends, BOS, CHOCH, support/resistance, and supply & demand zones.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🕯</span>
+                    </div>
+                    <h3>Candlestick Mastery</h3>
+                    <p>Read candlestick patterns like a pro — hammers, engulfing, pin bars, and more.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🧠</span>
+                    </div>
+                    <h3>Smart Money Concepts</h3>
+                    <p>Order Blocks, Fair Value Gaps, Liquidity Hunting — trade alongside institutions.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🎯</span>
+                    </div>
+                    <h3>5 Proven Strategies</h3>
+                    <p>From scalping to swing trading — complete, backtested systems ready to deploy.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🛡</span>
+                    </div>
+                    <h3>Risk Management</h3>
+                    <p>Position sizing calculator, pre-trade checklists, and the 1-2% rule explained in depth.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">💭</span>
+                    </div>
+                    <h3>Trading Psychology</h3>
+                    <p>Conquer fear, greed, FOMO, and revenge trading with actionable mindset frameworks.</p>
+                </div>
+                <div class="feature-card animate-in">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">📓</span>
+                    </div>
+                    <h3>Trading Journal System</h3>
+                    <p>Built-in interactive journal with trade logs, emotional tracking, and mistake analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section class="curriculum-section" id="curriculum">
+        <div class="section-container">
+            <span class="section-badge">WHAT YOU GET</span>
+            <h2 class="section-title">Complete <span class="gold-text">Curriculum</span></h2>
+            <p class="section-desc">10 comprehensive chapters designed to build your skills progressively.</p>
+            <div class="curriculum-grid">
+                <div class="curriculum-card beginner">
+                    <div class="curr-level">🟢 BEGINNER</div>
+                    <div class="curr-item"><span class="curr-num">01</span><span>Forex Fundamentals</span><span class="curr-badge">Foundation</span></div>
+                    <div class="curr-item"><span class="curr-num">02</span><span>Market Structure</span><span class="curr-badge">Foundation</span></div>
+                    <div class="curr-item"><span class="curr-num">03</span><span>Candlestick Mastery</span><span class="curr-badge">Essential</span></div>
+                </div>
+                <div class="curriculum-card intermediate">
+                    <div class="curr-level">🟡 INTERMEDIATE</div>
+                    <div class="curr-item"><span class="curr-num">04</span><span>Smart Money Concepts</span><span class="curr-badge smc">Advanced</span></div>
+                    <div class="curr-item"><span class="curr-num">05</span><span>Technical Indicators</span><span class="curr-badge">Tools</span></div>
+                    <div class="curr-item"><span class="curr-num">06</span><span>Trading Strategies (×5)</span><span class="curr-badge strat">Core</span></div>
+                </div>
+                <div class="curriculum-card advanced">
+                    <div class="curr-level">🔴 ADVANCED</div>
+                    <div class="curr-item"><span class="curr-num">07</span><span>Risk Management</span><span class="curr-badge risk">Critical</span></div>
+                    <div class="curr-item"><span class="curr-num">08</span><span>Trading Psychology</span><span class="curr-badge psych">Mindset</span></div>
+                    <div class="curr-item"><span class="curr-num">09</span><span>Trading Journal</span><span class="curr-badge">Interactive</span></div>
+                    <div class="curr-item"><span class="curr-num">10</span><span>Backtesting System</span><span class="curr-badge">System</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+            <span class="section-badge">STUDENT RESULTS</span>
+            <h2 class="section-title">What Our <span class="gold-text">Traders</span> Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"This blueprint completely changed my trading. The SMC section alone is worth 10x the price. I went from losing consistently to making 8% monthly."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div>
+                            <div class="author-name">Rahul K.</div>
+                            <div class="author-info">Swing Trader, Mumbai</div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Key Facts -->
-                <div class="content-card animate-in">
-                    <div class="card-header">
-                        <h3>🔑 Key Facts</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="fact-list">
-                            <div class="fact-item">
-                                <span class="fact-icon">🌍</span>
-                                <div><strong>Market Type</strong><br>Decentralized (OTC)</div>
-                            </div>
-                            <div class="fact-item">
-                                <span class="fact-icon">💰</span>
-                                <div><strong>Daily Volume</strong><br>~$7.5 Trillion</div>
-                            </div>
-                            <div class="fact-item">
-                                <span class="fact-icon">⏰</span>
-                                <div><strong>Trading Hours</strong><br>24/5</div>
-                            </div>
-                            <div class="fact-item">
-                                <span class="fact-icon">📊</span>
-                                <div><strong>Main Players</strong><br>Banks, Institutions, Retail</div>
-                            </div>
+                <div class="testimonial-card animate-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The risk management and psychology sections saved my account. I was overleveraging and revenge trading. Now I'm consistently profitable for 4 months straight."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PA</div>
+                        <div>
+                            <div class="author-name">Priya A.</div>
+                            <div class="author-info">Part-time Trader, Bangalore</div>
                         </div>
                     </div>
                 </div>
-
-                <!-- How Forex Works -->
-                <div class="content-card animate-in">
-                    <div class="card-header">
-                        <h3>🏗 How Forex Works</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="code-block">
-                            <div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> BUYING & SELLING</div>
-<pre>
-Think EUR will RISE vs USD?
-→ BUY EUR/USD (Go Long)
-→ If EUR rises → PROFIT ✅
-→ If EUR falls → LOSS ❌
-
-Think EUR will FALL vs USD?
-→ SELL EUR/USD (Go Short)
-→ If EUR falls → PROFIT ✅
-→ If EUR rises → LOSS ❌
-</pre>
-                        </div>
-                        <div class="golden-rule">
-                            <span class="rule-icon">💎</span>
-                            <p>In forex, you're always trading ONE currency against ANOTHER. You're betting on RELATIVE strength.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Currency Pairs -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header">
-                        <h3>💱 Currency Pairs</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="tabs" id="pairsTabs">
-                            <button class="tab-btn active" data-tab="major">🥇 Major</button>
-                            <button class="tab-btn" data-tab="minor">🥈 Minor</button>
-                            <button class="tab-btn" data-tab="exotic">🥉 Exotic</button>
-                        </div>
-                        <div class="tab-content active" id="tab-major">
-                            <table class="premium-table">
-                                <thead>
-                                    <tr><th>Pair</th><th>Nickname</th><th>Volume</th><th>Best For</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><span class="pair-badge">EUR/USD</span></td><td>Fiber</td><td>🔴 Highest</td><td>All levels</td></tr>
-                                    <tr><td><span class="pair-badge">GBP/USD</span></td><td>Cable</td><td>🔴 Very High</td><td>Intermediate+</td></tr>
-                                    <tr><td><span class="pair-badge">USD/JPY</span></td><td>Gopher</td><td>🔴 Very High</td><td>All levels</td></tr>
-                                    <tr><td><span class="pair-badge">USD/CHF</span></td><td>Swissie</td><td>🟡 High</td><td>Safe haven</td></tr>
-                                    <tr><td><span class="pair-badge">AUD/USD</span></td><td>Aussie</td><td>🟡 High</td><td>Session trades</td></tr>
-                                    <tr><td><span class="pair-badge">USD/CAD</span></td><td>Loonie</td><td>🟡 High</td><td>Oil correlation</td></tr>
-                                    <tr><td><span class="pair-badge">NZD/USD</span></td><td>Kiwi</td><td>🟢 Moderate</td><td>Carry trades</td></tr>
-                                </tbody>
-                            </table>
-                            <div class="tip-box">✅ <strong>Best for beginners:</strong> EUR/USD, GBP/USD — most predictable, lowest spreads.</div>
-                        </div>
-                        <div class="tab-content" id="tab-minor">
-                            <table class="premium-table">
-                                <thead>
-                                    <tr><th>Pair</th><th>Description</th><th>Characteristic</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><span class="pair-badge minor">EUR/GBP</span></td><td>Euro vs British Pound</td><td>Low volatility</td></tr>
-                                    <tr><td><span class="pair-badge minor">EUR/JPY</span></td><td>Euro vs Japanese Yen</td><td>Moderate volatility</td></tr>
-                                    <tr><td><span class="pair-badge minor">GBP/JPY</span></td><td>Pound vs Yen</td><td>⚡ "The Beast" — Very volatile!</td></tr>
-                                    <tr><td><span class="pair-badge minor">AUD/NZD</span></td><td>Aussie vs Kiwi</td><td>Range-bound</td></tr>
-                                    <tr><td><span class="pair-badge minor">EUR/AUD</span></td><td>Euro vs Aussie</td><td>Wide ranges</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="tab-content" id="tab-exotic">
-                            <table class="premium-table">
-                                <thead>
-                                    <tr><th>Pair</th><th>Description</th><th>Warning</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td><span class="pair-badge exotic">USD/TRY</span></td><td>Dollar vs Turkish Lira</td><td>⚠️ Extreme spreads</td></tr>
-                                    <tr><td><span class="pair-badge exotic">USD/ZAR</span></td><td>Dollar vs South African Rand</td><td>⚠️ Unpredictable</td></tr>
-                                    <tr><td><span class="pair-badge exotic">EUR/SGD</span></td><td>Euro vs Singapore Dollar</td><td>⚠️ Low liquidity</td></tr>
-                                    <tr><td><span class="pair-badge exotic">USD/INR</span></td><td>Dollar vs Indian Rupee</td><td>⚠️ Restricted trading</td></tr>
-                                </tbody>
-                            </table>
-                            <div class="warning-box">⚠️ <strong>Warning:</strong> Exotic pairs have WIDE spreads and unpredictable moves. <strong>Avoid as a beginner.</strong></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pips, Lots, Leverage -->
-                <div class="content-card animate-in">
-                    <div class="card-header">
-                        <h3>📌 Pips & Lots</h3>
-                    </div>
-                    <div class="card-body">
-                        <h4>What is a Pip?</h4>
-                        <p>A <strong>pip</strong> is the smallest standard unit of price movement.</p>
-                        <div class="code-block">
-                            <div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> PIP EXAMPLE</div>
-<pre>
-EUR/USD: 1.0850 → 1.0851
-                      ↑
-                That's 1 PIP
-
-Most pairs: 0.0001 = 1 pip
-JPY pairs:  0.01   = 1 pip
-</pre>
-                        </div>
-                        <h4 style="margin-top: 1.5rem;">Lot Sizes</h4>
-                        <table class="premium-table compact">
-                            <thead><tr><th>Type</th><th>Units</th><th>Pip Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Standard</td><td>100,000</td><td>~$10/pip</td></tr>
-                                <tr><td>Mini</td><td>10,000</td><td>~$1/pip</td></tr>
-                                <tr class="highlight-row"><td>Micro ✅</td><td>1,000</td><td>~$0.10/pip</td></tr>
-                                <tr><td>Nano</td><td>100</td><td>~$0.01/pip</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Leverage -->
-                <div class="content-card animate-in">
-                    <div class="card-header">
-                        <h3>⚔️ Leverage — Double-Edged Sword</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="code-block">
-                            <div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> LEVERAGE EXAMPLE</div>
-<pre>
-Your Account:    $1,000
-Leverage:        1:100
-You Control:     $100,000
-
-+50 pips = +$500 (50% gain!) ✅
--50 pips = -$500 (50% loss!) ❌
-</pre>
-                        </div>
-                        <div class="danger-box">
-                            <span class="danger-icon">🔴</span>
-                            <div>
-                                <strong>CRITICAL WARNING:</strong><br>
-                                High leverage = High risk of blowing your account.<br>
-                                <strong>Recommended: 1:10 to 1:30 for beginners.</strong><br>
-                                Never risk more than 1–2% per trade.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Market Sessions -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header">
-                        <h3>⏰ Market Sessions</h3>
-                    </div>
-                    <div class="card-body">
-                        <img src="./images/market_sessions.png" alt="Forex Market Sessions" class="chart-image">
-                        <div class="sessions-grid">
-                            <div class="session-card sydney">
-                                <div class="session-flag">🇦🇺</div>
-                                <h4>Sydney</h4>
-                                <p class="session-time">3:30 AM – 12:30 PM IST</p>
-                                <div class="volatility-bar"><div class="vol-fill" style="width: 25%"></div></div>
-                                <span class="vol-label">Low Volatility</span>
-                            </div>
-                            <div class="session-card tokyo">
-                                <div class="session-flag">🇯🇵</div>
-                                <h4>Tokyo</h4>
-                                <p class="session-time">5:30 AM – 2:30 PM IST</p>
-                                <div class="volatility-bar"><div class="vol-fill" style="width: 50%"></div></div>
-                                <span class="vol-label">Moderate</span>
-                            </div>
-                            <div class="session-card london">
-                                <div class="session-flag">🇬🇧</div>
-                                <h4>London</h4>
-                                <p class="session-time">1:30 PM – 10:30 PM IST</p>
-                                <div class="volatility-bar"><div class="vol-fill" style="width: 85%"></div></div>
-                                <span class="vol-label">High 🔥</span>
-                            </div>
-                            <div class="session-card newyork">
-                                <div class="session-flag">🇺🇸</div>
-                                <h4>New York</h4>
-                                <p class="session-time">6:30 PM – 3:30 AM IST</p>
-                                <div class="volatility-bar"><div class="vol-fill" style="width: 80%"></div></div>
-                                <span class="vol-label">High 🔥</span>
-                            </div>
-                        </div>
-                        <div class="golden-rule">
-                            <span class="rule-icon">💎</span>
-                            <p><strong>Best time to trade:</strong> London & New York overlap (6:30 PM – 10:30 PM IST) — Highest volatility, best opportunities!</p>
+                <div class="testimonial-card animate-in">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best structured forex resource I've found. No fluff, no hype — just pure, actionable knowledge. The interactive journal is a game-changer."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">VS</div>
+                        <div>
+                            <div class="author-name">Vikram S.</div>
+                            <div class="author-info">Full-time Trader, Delhi</div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- SECTION 2: MARKET STRUCTURE -->
-        <section class="page section-page" id="section2">
-            <div class="section-header">
-                <div class="section-number">02</div>
-                <h2 class="section-title">Market Structure</h2>
-                <p class="section-desc">Market structure is the skeleton of the market. Learn to read it, and everything becomes visible.</p>
-                <div class="section-divider"></div>
-            </div>
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-container">
+            <span class="section-badge">SPECIAL OFFER</span>
+            <h2 class="section-title">Invest in Your <span class="gold-text">Trading Future</span></h2>
+            <p class="section-desc">One-time payment. Lifetime access. No subscriptions.</p>
 
-            <div class="content-grid">
-                <!-- Trend -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📈 Understanding Trend</h3></div>
-                    <div class="card-body">
-                        <p>The <strong>trend</strong> is the general direction of price movement. It's the single most important concept.</p>
-                        <div class="golden-rule"><span class="rule-icon">⚡</span><p><strong>Rule #1:</strong> Always trade WITH the trend. Never fight it.</p></div>
-                        <img src="./images/market_structure.png" alt="Market Structure — Uptrend and Downtrend" class="chart-image">
-                    </div>
+            <div class="pricing-card">
+                <div class="pricing-ribbon">🔥 MOST POPULAR</div>
+                <div class="pricing-header">
+                    <h3>Forex Mastery Blueprint</h3>
+                    <p>Premium Edition — Complete Package</p>
                 </div>
-
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📈 Uptrend</h3></div>
-                    <div class="card-body">
-                        <p>Defined by <span class="highlight">Higher Highs (HH)</span> and <span class="highlight">Higher Lows (HL)</span>.</p>
-                        <div class="code-block"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> UPTREND PATTERN</div>
-<pre>
-         HH ← New Higher High
-        /
-       /
-  HH  /
- / \ /
-/   HL ← Higher Low
-/      (pullback finds support
-HL      at a higher level)
-
-✅ Each high > previous high
-✅ Each low > previous low
-🎯 BUY at Higher Lows</pre></div>
+                <div class="pricing-body">
+                    <div class="price-display">
+                        <span class="price-original">₹1,999</span>
+                        <span class="price-current">₹299</span>
+                        <span class="price-period">one-time</span>
                     </div>
-                </div>
+                    <div class="savings-badge">You save ₹1,700 (85% OFF) — Launch Price!</div>
 
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📉 Downtrend</h3></div>
-                    <div class="card-body">
-                        <p>Defined by <span class="highlight">Lower Highs (LH)</span> and <span class="highlight">Lower Lows (LL)</span>.</p>
-                        <div class="code-block"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> DOWNTREND PATTERN</div>
-<pre>
-LH
- \
-  \  LH ← Lower High
-   \/ \  (resistance gets lower)
-   LL  \
-        \
-         LL ← New Lower Low
+                    <ul class="pricing-features">
+                        <li><span class="check">✅</span> 10 Comprehensive Chapters</li>
+                        <li><span class="check">✅</span> 5 Proven Trading Strategies</li>
+                        <li><span class="check">✅</span> Smart Money Concepts Deep Dive</li>
+                        <li><span class="check">✅</span> Position Size Calculator</li>
+                        <li><span class="check">✅</span> Interactive Trading Journal</li>
+                        <li><span class="check">✅</span> Emotional & Mistake Tracker</li>
+                        <li><span class="check">✅</span> Pre-Trade Checklist System</li>
+                        <li><span class="check">✅</span> 50+ Chart Examples & Diagrams</li>
+                        <li><span class="check">✅</span> Beginner-to-Pro Roadmap</li>
+                        <li><span class="check">✅</span> Lifetime Access & Updates</li>
+                    </ul>
 
-✅ Each high < previous high
-✅ Each low < previous low
-🎯 SELL at Lower Highs</pre></div>
-                    </div>
-                </div>
+                    <button class="buy-btn btn-glow" id="buyBtn" onclick="initiatePayment()">
+                        <span class="buy-btn-icon">🔒</span>
+                        <span>Buy Now — ₹299</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
 
-                <!-- BOS & CHOCH -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🔄 Break of Structure (BOS) & Change of Character (CHOCH)</h3></div>
-                    <div class="card-body">
-                        <img src="./images/bos_choch.png" alt="BOS and CHOCH Explained" class="chart-image">
-                        <div class="comparison-grid">
-                            <div class="compare-card bos">
-                                <h4>✅ BOS — Break of Structure</h4>
-                                <ul>
-                                    <li>Price breaks in the <strong>SAME direction</strong> as trend</li>
-                                    <li>Trend is <strong>continuing</strong></li>
-                                    <li>Signal: <span class="badge-green">Continuation</span></li>
-                                    <li>High reliability — trend is your friend</li>
-                                    <li><strong>Action:</strong> Trade WITH the trend</li>
-                                </ul>
-                            </div>
-                            <div class="compare-card choch">
-                                <h4>🔄 CHOCH — Change of Character</h4>
-                                <ul>
-                                    <li>Price breaks in the <strong>OPPOSITE direction</strong></li>
-                                    <li>Trend may be <strong>reversing</strong></li>
-                                    <li>Signal: <span class="badge-yellow">Reversal</span></li>
-                                    <li>Moderate reliability — needs confirmation</li>
-                                    <li><strong>Action:</strong> Wait, confirm, then enter</li>
-                                </ul>
-                            </div>
+                    <div class="trust-badges">
+                        <div class="trust-item">
+                            <span>🔒</span>
+                            <span>Secure Payment</span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Supply & Demand -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>💰 Supply & Demand Zones</h3></div>
-                    <div class="card-body">
-                        <p>Supply and demand is the <strong>upgraded version</strong> of support and resistance. These are zones where <span class="highlight">institutional orders originated</span>.</p>
-                        <img src="./images/supply_demand.png" alt="Supply and Demand Zones" class="chart-image">
-                        <div class="comparison-grid">
-                            <div class="compare-card demand">
-                                <h4>🟢 Demand Zone</h4>
-                                <ul>
-                                    <li>Origin of a strong <strong>upward move</strong></li>
-                                    <li>Find the BASE before the impulse</li>
-                                    <li>Institutional <strong>BUY orders</strong> live here</li>
-                                    <li>Entry: <strong>Buy</strong> when price returns</li>
-                                    <li>Fresh zones = Strongest zones</li>
-                                </ul>
-                            </div>
-                            <div class="compare-card supply">
-                                <h4>🔴 Supply Zone</h4>
-                                <ul>
-                                    <li>Origin of a strong <strong>downward move</strong></li>
-                                    <li>Find the BASE before the drop</li>
-                                    <li>Institutional <strong>SELL orders</strong> live here</li>
-                                    <li>Entry: <strong>Sell</strong> when price returns</li>
-                                    <li>Once tested 3+ times = Weakened</li>
-                                </ul>
-                            </div>
+                        <div class="trust-item">
+                            <span>⚡</span>
+                            <span>Instant Access</span>
+                        </div>
+                        <div class="trust-item">
+                            <span>🛡</span>
+                            <span>Razorpay Protected</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- SECTION 3: CANDLESTICK MASTERY -->
-        <section class="page section-page" id="section3">
-            <div class="section-header">
-                <div class="section-number">03</div>
-                <h2 class="section-title">Candlestick Mastery</h2>
-                <p class="section-desc">Each candlestick tells a story — the battle between buyers and sellers.</p>
-                <div class="section-divider"></div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="section-container">
+            <span class="section-badge">FAQ</span>
+            <h2 class="section-title">Frequently Asked <span class="gold-text">Questions</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is this suitable for complete beginners?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! The blueprint starts from the very basics — what forex is, how currency pairs work, and what pips and lots are. It's designed to take you from zero knowledge to profitable trading step by step.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What format is the course in?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The Forex Mastery Blueprint is a beautifully designed interactive web-based course with charts, diagrams, interactive calculators, and built-in trading journals. You get instant access online — no downloads needed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>How long will I have access?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Lifetime! Once you purchase, you'll have permanent access to the blueprint including all future updates and additions at no extra cost.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>What payment methods are accepted?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept all major payment methods through Razorpay — UPI, Credit/Debit Cards, Net Banking, Google Pay, PhonePe, Paytm, and more. 100% secure checkout.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do I need a big account to start trading?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Not at all! The blueprint teaches you to start with demo accounts first, then move to micro lots. You can start live trading with as little as $100-$500. We emphasize proper risk management above all.</p>
+                    </div>
+                </div>
+
             </div>
+        </div>
+    </section>
 
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🕯 Anatomy of a Candlestick</h3></div>
-                    <div class="card-body">
-                        <div class="candle-anatomy">
-                            <div class="candle-example bullish-candle">
-                                <div class="candle-label">BULLISH (Green)</div>
-                                <div class="candle-visual">
-                                    <div class="wick upper"></div>
-                                    <div class="body green"><span class="body-label close">Close ↑</span><span class="body-label open">Open ↓</span></div>
-                                    <div class="wick lower"></div>
-                                </div>
-                                <div class="candle-desc">Buyers won this period</div>
-                            </div>
-                            <div class="candle-example bearish-candle">
-                                <div class="candle-label">BEARISH (Red)</div>
-                                <div class="candle-visual">
-                                    <div class="wick upper"></div>
-                                    <div class="body red"><span class="body-label open">Open ↑</span><span class="body-label close">Close ↓</span></div>
-                                    <div class="wick lower"></div>
-                                </div>
-                                <div class="candle-desc">Sellers won this period</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📊 Essential Candlestick Patterns</h3></div>
-                    <div class="card-body">
-                        <img src="./images/candlestick_patterns.png" alt="Candlestick Patterns Reference" class="chart-image">
-                    </div>
-                </div>
-
-                <!-- Pattern Cards -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>🔨 Hammer</h3><span class="badge-green">Bullish Reversal</span></div>
-                    <div class="card-body">
-                        <p><strong>Where:</strong> Bottom of downtrend</p>
-                        <p><strong>Psychology:</strong> Price dropped hard, but buyers stepped in aggressively and pushed price back up. <span class="highlight">Bulls are taking control.</span></p>
-                        <div class="pattern-rules">
-                            <div class="rule-item">✅ Long lower wick (2x+ body)</div>
-                            <div class="rule-item">✅ Small body at TOP</div>
-                            <div class="rule-item">✅ Confirm with next green candle</div>
-                            <div class="rule-item">💪 Longer wick = Stronger</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>💫 Shooting Star</h3><span class="badge-red">Bearish Reversal</span></div>
-                    <div class="card-body">
-                        <p><strong>Where:</strong> Top of uptrend</p>
-                        <p><strong>Psychology:</strong> Buyers pushed price way up, but sellers crushed them back down. <span class="highlight">Bears are taking control.</span></p>
-                        <div class="pattern-rules">
-                            <div class="rule-item">✅ Long upper wick (2x+ body)</div>
-                            <div class="rule-item">✅ Small body at BOTTOM</div>
-                            <div class="rule-item">✅ Confirm with next red candle</div>
-                            <div class="rule-item">📍 At resistance = High probability</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>🔄 Engulfing Patterns</h3><span class="badge-gold">Powerful Reversal</span></div>
-                    <div class="card-body">
-                        <p><strong>Bullish Engulfing:</strong> Green candle completely engulfs previous red → Strong buying pressure</p>
-                        <p><strong>Bearish Engulfing:</strong> Red candle completely engulfs previous green → Strong selling pressure</p>
-                        <div class="pattern-rules">
-                            <div class="rule-item">✅ Body must FULLY cover previous body</div>
-                            <div class="rule-item">✅ Bigger engulfing = Stronger signal</div>
-                            <div class="rule-item">✅ At key S&D level = A+ setup</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>🎯 Pin Bar</h3><span class="badge-gold">Most Reliable</span></div>
-                    <div class="card-body">
-                        <p>Arguably the <strong>most reliable single-candle pattern</strong> in price action trading.</p>
-                        <div class="pattern-rules">
-                            <div class="rule-item">✅ Wick at least 2x body length</div>
-                            <div class="rule-item">✅ Body at opposite end of trade direction</div>
-                            <div class="rule-item">✅ Must form at a KEY level</div>
-                            <div class="rule-item">💎 At weekly S&D = Highest probability trade</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pattern Ranking -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🏆 Pattern Strength Ranking</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table">
-                            <thead><tr><th>Rank</th><th>Pattern</th><th>Signal</th><th>Reliability</th></tr></thead>
-                            <tbody>
-                                <tr><td>🥇</td><td>Pin Bar at key level</td><td>Reversal</td><td>⭐⭐⭐⭐⭐</td></tr>
-                                <tr><td>🥇</td><td>Engulfing at key level</td><td>Reversal</td><td>⭐⭐⭐⭐⭐</td></tr>
-                                <tr><td>🥈</td><td>Morning / Evening Star</td><td>Reversal</td><td>⭐⭐⭐⭐</td></tr>
-                                <tr><td>🥉</td><td>Hammer / Shooting Star</td><td>Reversal</td><td>⭐⭐⭐⭐</td></tr>
-                                <tr><td>4th</td><td>Doji at key level</td><td>Indecision</td><td>⭐⭐⭐</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="section-container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Trading?</h2>
+                <p>Join 500+ traders who are already profiting with the Forex Mastery Blueprint.</p>
+                <button class="btn-primary btn-glow btn-large" onclick="scrollToPricing()">
+                    <span>Get the Blueprint — ₹299</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <p class="cta-note">🔒 Secure checkout via Razorpay • Instant access • Lifetime updates</p>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- SECTION 4: SMART MONEY CONCEPTS -->
-        <section class="page section-page" id="section4">
-            <div class="section-header">
-                <div class="section-number">04</div>
-                <h2 class="section-title">Smart Money Concepts</h2>
-                <p class="section-desc">Retail traders react. Smart money anticipates. Learn to think like the institutions.</p>
-                <div class="section-divider"></div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span>📊</span>
+                <span>Forex Mastery Blueprint</span>
             </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🧠 What is SMC?</h3></div>
-                    <div class="card-body">
-                        <p>Smart Money Concepts focuses on understanding how <span class="highlight">institutional traders</span> (banks, hedge funds) manipulate and move the market.</p>
-                        <div class="info-box">
-                            <div class="info-icon">🔮</div>
-                            <div class="info-content"><strong>The Core Idea:</strong> The market is NOT random. Institutions leave footprints in the chart. If you learn to read these footprints, you can trade alongside the smart money.</div>
-                        </div>
-                        <img src="./images/smc_concepts.png" alt="Smart Money Concepts — OB, FVG, Liquidity" class="chart-image">
-                    </div>
-                </div>
-
-                <!-- Order Blocks -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📦 Order Blocks (OB)</h3></div>
-                    <div class="card-body">
-                        <p>The <strong>last opposing candle</strong> before a strong impulse move. Where institutions placed their large orders.</p>
-                        <div class="code-block"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> BULLISH ORDER BLOCK</div>
-<pre>
-     ↗ Strong impulse up
-    /
-   /
-  /
-████ ← LAST RED CANDLE
-████   = Bullish OB
-████
-  │
-  │ Previous downtrend
-</pre></div>
-                        <h4>Trading the OB:</h4>
-                        <ol class="step-list">
-                            <li>Identify the OB zone</li>
-                            <li>Wait for price to RETURN to it</li>
-                            <li>Look for bullish candle pattern</li>
-                            <li>Enter LONG</li>
-                            <li>SL below the OB</li>
-                            <li>TP at next supply zone</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- FVG -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📐 Fair Value Gaps (FVG)</h3></div>
-                    <div class="card-body">
-                        <p>An <strong>imbalance</strong> in price caused by aggressive buying/selling. A gap between candles where no trading occurred.</p>
-                        <div class="code-block"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> BULLISH FVG</div>
-<pre>
-Candle 3  ████
-          ████
-      ┌── ████
-      │        ← GAP (No trades)
-GAP → │        ← Price tends to
-      │          FILL this gap
-      └── ████
-Candle 1  ████
-          ████
-</pre></div>
-                        <div class="tip-box">💡 <strong>Pro Tip:</strong> Enter at 50% of the FVG for optimal risk-reward. Price often retests FVGs before continuing.</div>
-                    </div>
-                </div>
-
-                <!-- Liquidity -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>💰 Liquidity Hunting</h3></div>
-                    <div class="card-body">
-                        <p><strong>Liquidity</strong> = Stop losses and pending orders sitting at obvious levels. Smart money <span class="highlight">HUNTS these levels</span> to fill their positions.</p>
-                        <div class="comparison-grid">
-                            <div class="compare-card">
-                                <h4>💰 Buy-Side Liquidity (BSL)</h4>
-                                <p>Stop losses from SHORT sellers sitting <strong>above swing highs</strong>.</p>
-                                <p>Smart money pushes price UP to grab these stops, then reverses.</p>
-                            </div>
-                            <div class="compare-card">
-                                <h4>💰 Sell-Side Liquidity (SSL)</h4>
-                                <p>Stop losses from LONG traders sitting <strong>below swing lows</strong>.</p>
-                                <p>Smart money pushes price DOWN to grab these stops, then reverses.</p>
-                            </div>
-                        </div>
-                        <div class="danger-box" style="margin-top: 1.5rem;">
-                            <span class="danger-icon">⚠️</span>
-                            <div>
-                                <strong>The Liquidity Trap:</strong> Don't trade breakouts blindly. Wait for the sweep + rejection + CHOCH confirmation. Enter AFTER the grab, not during it.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Complete SMC Setup -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🗺 Complete SMC Trade Setup</h3></div>
-                    <div class="card-body">
-                        <img src="./images/trading_strategy.png" alt="Complete SMC Trade Setup" class="chart-image">
-                        <ol class="step-list highlight-steps">
-                            <li>✅ Identify <strong>BULLISH market structure</strong> (HH, HL)</li>
-                            <li>✅ Wait for price to grab <strong>sell-side liquidity</strong></li>
-                            <li>✅ Price enters a <strong>bullish order block</strong></li>
-                            <li>✅ <strong>CHOCH or BOS</strong> confirms reversal</li>
-                            <li>✅ Enter at the OB with confirmation candle</li>
-                            <li>✅ Stop loss <strong>below the OB</strong> / liquidity grab</li>
-                            <li>✅ Take profit at <strong>buy-side liquidity</strong> above</li>
-                        </ol>
-                    </div>
-                </div>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#curriculum">Curriculum</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
             </div>
-        </section>
-
-        <!-- SECTION 5: TECHNICAL INDICATORS -->
-        <section class="page section-page" id="section5">
-            <div class="section-header">
-                <div class="section-number">05</div>
-                <h2 class="section-title">Technical Indicators</h2>
-                <p class="section-desc">Indicators don't predict the future. They confirm what price action is already showing you.</p>
-                <div class="section-divider"></div>
+            <div class="footer-copy">
+                <p>© 2026 Forex Mastery Blueprint. All rights reserved.</p>
+                <p class="footer-disclaimer">Trading forex involves significant risk of loss. Past performance is not indicative of future results. This course is for educational purposes only.</p>
             </div>
+        </div>
+    </footer>
 
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>⚠️ Important Mindset</h3></div>
-                    <div class="card-body">
-                        <div class="warning-box">
-                            Indicators are <strong>TOOLS</strong>, not <strong>SIGNALS</strong>. Use them to CONFIRM your price action analysis. Never trade based on an indicator ALONE. Less is more — <strong>1-2 indicators max</strong> on your chart.
-                        </div>
-                    </div>
-                </div>
+    <!-- Payment Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card">
+            <div class="modal-icon success">✅</div>
+            <h3>Payment Successful!</h3>
+            <p>Welcome to the Forex Mastery Blueprint! Your access is now active.</p>
+            <div class="modal-details" id="paymentDetails"></div>
+            <button class="btn-primary" onclick="accessCourse()">
+                <span>Access Your Course Now</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
 
-                <!-- Moving Averages -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📈 Moving Averages</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table compact">
-                            <thead><tr><th>Period</th><th>Use</th></tr></thead>
-                            <tbody>
-                                <tr><td><span class="pair-badge">20 EMA</span></td><td>Scalping, quick trends</td></tr>
-                                <tr><td><span class="pair-badge minor">50 EMA</span></td><td>Swing trading, pullbacks</td></tr>
-                                <tr><td><span class="pair-badge exotic">200 SMA</span></td><td>Overall market trend</td></tr>
-                            </tbody>
-                        </table>
-                        <div class="do-dont-grid">
-                            <div class="do-list">
-                                <h4>✅ When to Use</h4>
-                                <ul>
-                                    <li>Trending markets</li>
-                                    <li>Finding pullback entries</li>
-                                    <li>Confirming bias</li>
-                                </ul>
-                            </div>
-                            <div class="dont-list">
-                                <h4>❌ When NOT to Use</h4>
-                                <ul>
-                                    <li>Ranging / sideways markets</li>
-                                    <li>As sole entry signal</li>
-                                    <li>Very low timeframes (M1)</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RSI -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📊 RSI (Relative Strength Index)</h3></div>
-                    <div class="card-body">
-                        <div class="rsi-visual">
-                            <div class="rsi-zone overbought">Above 70 — OVERBOUGHT</div>
-                            <div class="rsi-zone neutral">50 — Neutral</div>
-                            <div class="rsi-zone oversold">Below 30 — OVERSOLD</div>
-                        </div>
-                        <div class="golden-rule" style="margin-top: 1rem;">
-                            <span class="rule-icon">💎</span>
-                            <p><strong>RSI Divergence</strong> at a key S&D zone is one of the strongest reversal signals in forex.</p>
-                        </div>
-                        <div class="do-dont-grid">
-                            <div class="do-list">
-                                <h4>✅ When to Use</h4>
-                                <ul>
-                                    <li>Spotting divergence</li>
-                                    <li>Confirming overbought/oversold at key levels</li>
-                                </ul>
-                            </div>
-                            <div class="dont-list">
-                                <h4>❌ When NOT to Use</h4>
-                                <ul>
-                                    <li>In strong trends (stays overbought!)</li>
-                                    <li>As sole entry signal</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cardinal Rule -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🔴 The Cardinal Rule</h3></div>
-                    <div class="card-body" style="text-align: center;">
-                        <div class="big-quote">
-                            <p>"Price Action is KING.<br>Indicators are assistants."</p>
-                            <span>A clean chart with market structure > a cluttered chart with 10 indicators.</span>
-                        </div>
-                    </div>
-                </div>
+    <!-- Payment Processing Modal -->
+    <div class="modal-overlay" id="processingModal">
+        <div class="modal-card">
+            <div class="modal-icon processing">
+                <div class="spinner"></div>
             </div>
-        </section>
+            <h3>Processing Payment...</h3>
+            <p>Please wait while we verify your payment.</p>
+        </div>
+    </div>
 
-        <!-- SECTION 6: TRADING STRATEGIES -->
-        <section class="page section-page" id="section6">
-            <div class="section-header">
-                <div class="section-number">06</div>
-                <h2 class="section-title">Trading Strategies</h2>
-                <p class="section-desc">A strategy without rules is just gambling. A strategy with rules is a business.</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🏗 Strategy Framework</h3></div>
-                    <div class="card-body">
-                        <div class="framework-steps">
-                            <div class="fw-step"><span class="fw-num">1</span><div><strong>Bias</strong><br>What is the market direction?</div></div>
-                            <div class="fw-arrow">→</div>
-                            <div class="fw-step"><span class="fw-num">2</span><div><strong>POI</strong><br>Where will I look for entries?</div></div>
-                            <div class="fw-arrow">→</div>
-                            <div class="fw-step"><span class="fw-num">3</span><div><strong>Entry</strong><br>What confirms my entry?</div></div>
-                            <div class="fw-arrow">→</div>
-                            <div class="fw-step"><span class="fw-num">4</span><div><strong>Risk</strong><br>Where is SL and TP?</div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Strategy 1 -->
-                <div class="content-card strategy-card animate-in">
-                    <div class="strategy-badge">Strategy 1</div>
-                    <div class="card-header"><h3>📈 Price Action Pullback</h3></div>
-                    <div class="card-body">
-                        <div class="strategy-meta">
-                            <span>🕐 Swing (H4/Daily)</span>
-                            <span>📊 Win: 55-65%</span>
-                            <span>🎯 R:R 1:2+</span>
-                        </div>
-                        <table class="premium-table compact">
-                            <tbody>
-                                <tr><td><strong>Trend</strong></td><td>Strong HH/HL or LH/LL on Daily</td></tr>
-                                <tr><td><strong>Entry Zone</strong></td><td>Pullback to S&R or 50 EMA</td></tr>
-                                <tr><td><strong>Confirmation</strong></td><td>Pin bar, engulfing, hammer</td></tr>
-                                <tr><td><strong>Stop Loss</strong></td><td>Below confirmation wick</td></tr>
-                                <tr><td><strong>Take Profit</strong></td><td>Previous swing high/low</td></tr>
-                                <tr><td><strong>Risk</strong></td><td>Max 2% per trade</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Strategy 2 -->
-                <div class="content-card strategy-card animate-in">
-                    <div class="strategy-badge smc">Strategy 2</div>
-                    <div class="card-header"><h3>🧠 SMC Order Block</h3></div>
-                    <div class="card-body">
-                        <div class="strategy-meta">
-                            <span>🕐 Intraday (M15/H1)</span>
-                            <span>📊 Win: 50-60%</span>
-                            <span>🎯 R:R 1:3+</span>
-                        </div>
-                        <table class="premium-table compact">
-                            <tbody>
-                                <tr><td><strong>HTF Bias</strong></td><td>Check H4/Daily direction</td></tr>
-                                <tr><td><strong>Liquidity</strong></td><td>Wait for BSL/SSL sweep</td></tr>
-                                <tr><td><strong>Entry</strong></td><td>At OB after CHOCH on M15</td></tr>
-                                <tr><td><strong>Stop Loss</strong></td><td>Below OB + liquidity wick</td></tr>
-                                <tr><td><strong>Take Profit</strong></td><td>Opposite liquidity pool</td></tr>
-                                <tr><td><strong>Risk</strong></td><td>Max 1% (high R:R)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Strategy 3 -->
-                <div class="content-card strategy-card animate-in">
-                    <div class="strategy-badge scalp">Strategy 3</div>
-                    <div class="card-header"><h3>⚡ London Session Scalp</h3></div>
-                    <div class="card-body">
-                        <div class="strategy-meta">
-                            <span>🕐 Scalp (M5)</span>
-                            <span>📊 Win: 60-70%</span>
-                            <span>🎯 R:R 1:1.5+</span>
-                        </div>
-                        <table class="premium-table compact">
-                            <tbody>
-                                <tr><td><strong>Session</strong></td><td>London open ONLY (8-10AM GMT)</td></tr>
-                                <tr><td><strong>Pair</strong></td><td>EUR/USD or GBP/USD only</td></tr>
-                                <tr><td><strong>Setup</strong></td><td>Asian range breakout + retest</td></tr>
-                                <tr><td><strong>Stop Loss</strong></td><td>Opposite end of Asian range</td></tr>
-                                <tr><td><strong>Max Trades</strong></td><td>2 per session — NO exceptions</td></tr>
-                                <tr><td><strong>Risk</strong></td><td>Max 1% per trade</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Strategy 4 -->
-                <div class="content-card strategy-card animate-in">
-                    <div class="strategy-badge swing">Strategy 4</div>
-                    <div class="card-header"><h3>🌊 Multi-TF Swing</h3></div>
-                    <div class="card-body">
-                        <div class="strategy-meta">
-                            <span>🕐 Swing (Daily)</span>
-                            <span>📊 Win: 45-55%</span>
-                            <span>🎯 R:R 1:3-1:5</span>
-                        </div>
-                        <table class="premium-table compact">
-                            <tbody>
-                                <tr><td><strong>Bias</strong></td><td>Weekly chart direction</td></tr>
-                                <tr><td><strong>Entry Zone</strong></td><td>Daily S&D zones</td></tr>
-                                <tr><td><strong>Trigger</strong></td><td>H4 BOS/CHOCH + candle pattern</td></tr>
-                                <tr><td><strong>Hold Time</strong></td><td>3-14 days typically</td></tr>
-                                <tr><td><strong>Stop Loss</strong></td><td>Beyond S&D zone</td></tr>
-                                <tr><td><strong>Risk</strong></td><td>1-2% per trade</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Strategy 5 -->
-                <div class="content-card strategy-card animate-in">
-                    <div class="strategy-badge fvg">Strategy 5</div>
-                    <div class="card-header"><h3>📐 FVG Continuation</h3></div>
-                    <div class="card-body">
-                        <div class="strategy-meta">
-                            <span>🕐 Intermediate (H4)</span>
-                            <span>📊 Win: 50-60%</span>
-                            <span>🎯 R:R 1:2-1:3</span>
-                        </div>
-                        <table class="premium-table compact">
-                            <tbody>
-                                <tr><td><strong>Trend</strong></td><td>Clear trend (above/below 200 SMA)</td></tr>
-                                <tr><td><strong>FVG</strong></td><td>Wait for impulse creating FVG</td></tr>
-                                <tr><td><strong>Entry</strong></td><td>Price fills 50% of FVG</td></tr>
-                                <tr><td><strong>Confirmation</strong></td><td>Candle pattern at 50% level</td></tr>
-                                <tr><td><strong>Stop Loss</strong></td><td>Beyond full FVG</td></tr>
-                                <tr><td><strong>Risk</strong></td><td>1-2% per trade</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 7: RISK MANAGEMENT -->
-        <section class="page section-page" id="section7">
-            <div class="section-header">
-                <div class="section-number">07</div>
-                <h2 class="section-title">Risk Management</h2>
-                <p class="section-desc">Amateurs focus on profits. Professionals focus on risk. The money follows.</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🛡 The Hard Truth</h3></div>
-                    <div class="card-body">
-                        <img src="./images/risk_management.png" alt="Risk Management Infographic" class="chart-image">
-                        <div class="big-quote" style="margin-top: 1.5rem;">
-                            <p>You can have a 30% win rate and still be <span class="gold-text">profitable</span>.<br>You can have a 90% win rate and still <span style="color: var(--red)">blow your account</span>.</p>
-                            <span>Risk management is not optional. It IS trading.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 1-2% Rule -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📊 The 1-2% Rule</h3></div>
-                    <div class="card-body">
-                        <div class="danger-box">
-                            <span class="danger-icon">🔴</span>
-                            <div><strong>NEVER risk more than 1–2% of your total account on a single trade.</strong></div>
-                        </div>
-                        <div class="code-block" style="margin-top: 1rem;"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> SURVIVAL MATH (2% Risk)</div>
-<pre>
-Account: $10,000 | Risk: 2% ($200)
-After 10 straight losses:
-→ Account: $8,171 (82% intact!)
-→ EASILY recoverable ✅
-
-Account: $10,000 | Risk: 10% ← WRONG!
-After 5 losses:
-→ Account: $5,905 (41% GONE!)
-→ Need 69% gain to recover ❌</pre></div>
-                    </div>
-                </div>
-
-                <!-- Recovery Table -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>📉 Recovery Math</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table compact">
-                            <thead><tr><th>Drawdown</th><th>Recovery Needed</th><th>Difficulty</th></tr></thead>
-                            <tbody>
-                                <tr><td>10%</td><td>11%</td><td>🟢 Easy</td></tr>
-                                <tr><td>20%</td><td>25%</td><td>🟡 Moderate</td></tr>
-                                <tr><td>30%</td><td>43%</td><td>🟠 Hard</td></tr>
-                                <tr><td>50%</td><td>100%</td><td>🔴 Very Hard</td></tr>
-                                <tr><td>70%</td><td>233%</td><td>🔴 Near Impossible</td></tr>
-                                <tr><td>90%</td><td>900%</td><td>❌ Game Over</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Risk Reward -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🎯 Risk-Reward Ratio (RRR)</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table">
-                            <thead><tr><th>R:R</th><th>Min Win Rate to Break Even</th><th>Verdict</th></tr></thead>
-                            <tbody>
-                                <tr><td>1:1</td><td>50%</td><td>Mediocre — barely surviving</td></tr>
-                                <tr><td>1:2</td><td>33%</td><td>Good — win 1 out of 3</td></tr>
-                                <tr class="highlight-row"><td>1:3</td><td>25%</td><td>Great — win 1 out of 4 ⭐</td></tr>
-                                <tr><td>1:4</td><td>20%</td><td>Excellent — win 1 out of 5</td></tr>
-                                <tr><td>1:5</td><td>17%</td><td>Elite — win 1 out of 6</td></tr>
-                            </tbody>
-                        </table>
-                        <div class="golden-rule"><span class="rule-icon">💎</span><p><strong>Never take a trade below 1:2 RRR.</strong> With 1:3, you only need 33% win rate to be profitable!</p></div>
-                    </div>
-                </div>
-
-                <!-- Position Sizing Calculator -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📐 Position Size Calculator</h3></div>
-                    <div class="card-body">
-                        <div class="calculator">
-                            <div class="calc-row">
-                                <label>Account Balance ($)</label>
-                                <input type="number" id="calcAccount" value="10000" class="calc-input">
-                            </div>
-                            <div class="calc-row">
-                                <label>Risk Percentage (%)</label>
-                                <input type="number" id="calcRisk" value="2" step="0.5" max="5" class="calc-input">
-                            </div>
-                            <div class="calc-row">
-                                <label>Stop Loss (pips)</label>
-                                <input type="number" id="calcSL" value="30" class="calc-input">
-                            </div>
-                            <div class="calc-row">
-                                <label>Pip Value ($)</label>
-                                <input type="number" id="calcPipVal" value="10" class="calc-input">
-                            </div>
-                            <button class="calc-btn" onclick="calculatePosition()">Calculate Position Size</button>
-                            <div class="calc-result" id="calcResult">
-                                <div class="result-item"><span>Risk Amount:</span><strong id="riskAmount">$200.00</strong></div>
-                                <div class="result-item"><span>Position Size:</span><strong id="posSize">0.67 lots</strong></div>
-                                <div class="result-item"><span>Pip Value at Size:</span><strong id="pipValSize">$6.67/pip</strong></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pre-trade Checklist -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>✅ Pre-Trade Checklist</h3></div>
-                    <div class="card-body">
-                        <div class="checklist" id="preTradeChecklist">
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Risk per trade is ≤ 2% of account</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Risk-Reward ratio is ≥ 1:2</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Position size calculated using the formula</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Stop loss at a STRUCTURAL level</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>No more than 2 correlated trades open</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Total open risk ≤ 5% of account</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>Trade follows my strategy rules</label>
-                            <label class="check-item"><input type="checkbox"><span class="checkmark"></span>I am emotionally neutral</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 8: TRADING PSYCHOLOGY -->
-        <section class="page section-page" id="section8">
-            <div class="section-header">
-                <div class="section-number">08</div>
-                <h2 class="section-title">Trading Psychology</h2>
-                <p class="section-desc">The market doesn't beat you. You beat yourself.</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🧠 The Success Formula</h3></div>
-                    <div class="card-body">
-                        <img src="./images/trading_psychology.png" alt="Trading Psychology — Discipline vs Emotion" class="chart-image">
-                        <div class="pie-visual">
-                            <div class="pie-segment" style="--color: var(--gold); --width: 50%;">
-                                <span class="pie-label">50% Psychology</span>
-                            </div>
-                            <div class="pie-segment" style="--color: var(--blue-accent); --width: 30%;">
-                                <span class="pie-label">30% Risk Mgmt</span>
-                            </div>
-                            <div class="pie-segment" style="--color: var(--green); --width: 20%;">
-                                <span class="pie-label">20% Strategy</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Psychology Cards -->
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>😨 Fear & FOMO</h3></div>
-                    <div class="card-body">
-                        <h4>Fear of Losing</h4>
-                        <p>Loss → Pain → Scared → Miss winner → Frustrated → Impulsive entry → More loss → <span style="color: var(--red)">Cycle repeats</span></p>
-                        <div class="tip-box">✅ <strong>Fix:</strong> Accept losses as a COST OF DOING BUSINESS. Think in probabilities over 100 trades, not individual outcomes.</div>
-                        <h4 style="margin-top: 1rem;">FOMO</h4>
-                        <p>See a big move → "I should have traded!" → Jump in late → Enter at worst price → Reversal → Loss</p>
-                        <div class="tip-box">✅ <strong>Fix:</strong> There is ALWAYS another trade. The market is open 5 days/week, 52 weeks/year.</div>
-                    </div>
-                </div>
-
-                <div class="content-card animate-in">
-                    <div class="card-header"><h3>🔥 Greed & Overtrading</h3></div>
-                    <div class="card-body">
-                        <h4>Greed Cycle</h4>
-                        <p>Win streak → Feel invincible → Increase size → Big loss → Give back all profits</p>
-                        <div class="tip-box">✅ <strong>Fix:</strong> Set rules BEFORE session. After 3 consecutive wins, STOP for the day.</div>
-                        <h4 style="margin-top: 1rem;">Overtrading Example</h4>
-                        <div class="comparison-grid" style="margin-top: 0.75rem;">
-                            <div class="compare-card demand"><h4>Trader A: 40 trades/mo</h4><p>Win: 35% | R:R 1:1.5<br><strong style="color: var(--red)">-5% monthly</strong></p></div>
-                            <div class="compare-card"><h4>Trader B: 8 trades/mo</h4><p>Win: 60% | R:R 1:3<br><strong class="gold-text">+12% monthly</strong></p></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Revenge Trading -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>⚡ Revenge Trading — The Account Killer</h3></div>
-                    <div class="card-body">
-                        <div class="code-block"><div class="code-header"><span class="dot green"></span><span class="dot yellow"></span><span class="dot red"></span> THE REVENGE SPIRAL</div>
-<pre>
-Account: $10,000
-
-Loss 1: -$200 (planned, acceptable)
-→ Angry. "I need to make it back NOW"
-→ Double lots, no setup
-Loss 2: -$400 (unplanned, emotional)
-→ Furious. "One more to fix this!"
-→ Triple lots, pure gambling
-Loss 3: -$800 (catastrophic)
-
-Account: $8,600 (-14% in ONE session)
-What should have been -$200 became -$1,400 ❌</pre></div>
-                        <div class="golden-rule" style="margin-top: 1.5rem;">
-                            <span class="rule-icon">🛑</span>
-                            <p><strong>The 3-Strike Rule:</strong><br>
-                            Strike 1: Normal → Next trade per plan<br>
-                            Strike 2: Take 30-min break<br>
-                            Strike 3: <strong>STOP. Close charts. Walk away.</strong></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mindset Shifts -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>💪 Pro Trader Mindset</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table">
-                            <thead><tr><th>❌ Retail Thinks</th><th>✅ Pro Thinks</th></tr></thead>
-                            <tbody>
-                                <tr><td>"I need to win this trade"</td><td>"I need to follow my process"</td></tr>
-                                <tr><td>"I lost money, I'm terrible"</td><td>"Losses are part of the business"</td></tr>
-                                <tr><td>"This looks good enough"</td><td>"It doesn't meet ALL my criteria"</td></tr>
-                                <tr><td>"I'll risk more, I feel confident"</td><td>"I'll risk the same %. Always."</td></tr>
-                                <tr><td>"I need to trade every day"</td><td>"No setup = no trade. That's fine."</td></tr>
-                                <tr><td>"I want to get rich quick"</td><td>"I want consistent profitability"</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Affirmations -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📝 Trader's Affirmations</h3></div>
-                    <div class="card-body">
-                        <div class="affirmations-box">
-                            <div class="affirmation">1. I am a disciplined trader.</div>
-                            <div class="affirmation">2. I follow my rules, every single time.</div>
-                            <div class="affirmation">3. Losses are a normal cost of doing business.</div>
-                            <div class="affirmation">4. I trade my plan, not my emotions.</div>
-                            <div class="affirmation">5. I focus on process over profits.</div>
-                            <div class="affirmation">6. There is always another trade.</div>
-                            <div class="affirmation">7. I protect my capital above all else.</div>
-                            <div class="affirmation">8. I am patient. I wait for A+ setups only.</div>
-                            <div class="affirmation">9. I review my trades honestly and learn.</div>
-                            <div class="affirmation">10. I am building a skill, not chasing luck.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 9: TRADING JOURNAL -->
-        <section class="page section-page" id="section9">
-            <div class="section-header">
-                <div class="section-number">09</div>
-                <h2 class="section-title">Trading Journal</h2>
-                <p class="section-desc">What gets measured, gets managed. What gets managed, gets improved.</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📓 Daily Trade Log</h3></div>
-                    <div class="card-body">
-                        <div class="journal-table-wrapper">
-                            <table class="premium-table journal-table" id="tradeLog">
-                                <thead>
-                                    <tr>
-                                        <th>#</th><th>Date</th><th>Pair</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP</th><th>Lots</th><th>R:R</th><th>Result</th><th>P/L</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>1</td><td><input type="date" class="journal-input"></td><td><input type="text" class="journal-input" placeholder="EUR/USD"></td><td><select class="journal-input"><option>Buy</option><option>Sell</option></select></td><td><input type="text" class="journal-input sm" placeholder="1.0800"></td><td><input type="text" class="journal-input sm" placeholder="1.0770"></td><td><input type="text" class="journal-input sm" placeholder="1.0860"></td><td><input type="text" class="journal-input sm" placeholder="0.50"></td><td><input type="text" class="journal-input sm" placeholder="1:2"></td><td><select class="journal-input"><option>Win</option><option>Loss</option><option>BE</option></select></td><td><input type="text" class="journal-input sm" placeholder="+$100"></td></tr>
-                                    <tr><td>2</td><td><input type="date" class="journal-input"></td><td><input type="text" class="journal-input" placeholder="GBP/USD"></td><td><select class="journal-input"><option>Buy</option><option>Sell</option></select></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><select class="journal-input"><option>Win</option><option>Loss</option><option>BE</option></select></td><td><input type="text" class="journal-input sm"></td></tr>
-                                    <tr><td>3</td><td><input type="date" class="journal-input"></td><td><input type="text" class="journal-input"></td><td><select class="journal-input"><option>Buy</option><option>Sell</option></select></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><select class="journal-input"><option>Win</option><option>Loss</option><option>BE</option></select></td><td><input type="text" class="journal-input sm"></td></tr>
-                                    <tr><td>4</td><td><input type="date" class="journal-input"></td><td><input type="text" class="journal-input"></td><td><select class="journal-input"><option>Buy</option><option>Sell</option></select></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><select class="journal-input"><option>Win</option><option>Loss</option><option>BE</option></select></td><td><input type="text" class="journal-input sm"></td></tr>
-                                    <tr><td>5</td><td><input type="date" class="journal-input"></td><td><input type="text" class="journal-input"></td><td><select class="journal-input"><option>Buy</option><option>Sell</option></select></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><input type="text" class="journal-input sm"></td><td><select class="journal-input"><option>Win</option><option>Loss</option><option>BE</option></select></td><td><input type="text" class="journal-input sm"></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <button class="calc-btn" onclick="addTradeRow()" style="margin-top: 1rem; width: auto;">+ Add Trade Row</button>
-                    </div>
-                </div>
-
-                <!-- Emotional Tracker -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🧠 Emotional Tracking</h3></div>
-                    <div class="card-body">
-                        <div class="journal-table-wrapper">
-                            <table class="premium-table journal-table">
-                                <thead>
-                                    <tr><th>Date</th><th>Pre-Trade Mood</th><th>Confidence</th><th>Post-Trade Mood</th><th>Emotions Affected?</th><th>Trigger</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><input type="date" class="journal-input"></td>
-                                        <td><select class="journal-input"><option>Calm</option><option>Anxious</option><option>Excited</option><option>Fearful</option><option>Frustrated</option><option>Confident</option></select></td>
-                                        <td><input type="range" min="1" max="10" value="7" class="range-input"><span class="range-val">7</span></td>
-                                        <td><select class="journal-input"><option>Calm</option><option>Happy</option><option>Angry</option><option>Disappointed</option><option>Relieved</option></select></td>
-                                        <td><select class="journal-input"><option>No</option><option>Yes</option></select></td>
-                                        <td><input type="text" class="journal-input" placeholder="What triggered it?"></td>
-                                    </tr>
-                                    <tr>
-                                        <td><input type="date" class="journal-input"></td>
-                                        <td><select class="journal-input"><option>Calm</option><option>Anxious</option><option>Excited</option><option>Fearful</option><option>Frustrated</option><option>Confident</option></select></td>
-                                        <td><input type="range" min="1" max="10" value="5" class="range-input"><span class="range-val">5</span></td>
-                                        <td><select class="journal-input"><option>Calm</option><option>Happy</option><option>Angry</option><option>Disappointed</option><option>Relieved</option></select></td>
-                                        <td><select class="journal-input"><option>No</option><option>Yes</option></select></td>
-                                        <td><input type="text" class="journal-input"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mistake Tracker -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>❌ Mistake Tracking</h3></div>
-                    <div class="card-body">
-                        <div class="mistake-tags">
-                            <span class="mistake-tag" data-count="0">Overtrading <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">No Stop Loss <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">FOMO <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">Revenge Trade <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">Over-leverage <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">Low R:R <span class="tag-count">0</span></span>
-                            <span class="mistake-tag" data-count="0">Against Trend <span class="tag-count">0</span></span>
-                        </div>
-                        <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.85rem;">Click a tag each time you make that mistake to track frequency. Click again to increment.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 10: BACKTESTING -->
-        <section class="page section-page" id="section10">
-            <div class="section-header">
-                <div class="section-number">10</div>
-                <h2 class="section-title">Backtesting System</h2>
-                <p class="section-desc">Forward-test hope. Backtest conviction. Trade with conviction.</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="content-grid">
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🔬 Why Backtest?</h3></div>
-                    <div class="card-body">
-                        <div class="benefits-grid">
-                            <div class="benefit-item"><span class="benefit-icon">✅</span>Confirm your strategy actually works</div>
-                            <div class="benefit-item"><span class="benefit-icon">✅</span>Build confidence in your edge</div>
-                            <div class="benefit-item"><span class="benefit-icon">✅</span>Identify weak points</div>
-                            <div class="benefit-item"><span class="benefit-icon">✅</span>Calculate expected win rate & R:R</div>
-                            <div class="benefit-item"><span class="benefit-icon">✅</span>Remove emotions from the equation</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step by Step -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>📋 Step-by-Step Backtesting</h3></div>
-                    <div class="card-body">
-                        <div class="steps-timeline">
-                            <div class="timeline-step">
-                                <div class="step-marker">1</div>
-                                <div class="step-content">
-                                    <h4>Define Rules</h4>
-                                    <p>Write down EXACT entry/exit rules, pairs, timeframes, and risk parameters before testing.</p>
-                                </div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="step-marker">2</div>
-                                <div class="step-content">
-                                    <h4>Choose Method</h4>
-                                    <p>TradingView Replay (free, recommended for beginners) or Forex Tester 5 (paid, for serious traders).</p>
-                                </div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="step-marker">3</div>
-                                <div class="step-content">
-                                    <h4>Execute 100+ Trades</h4>
-                                    <p>Move candle-by-candle. Take EVERY valid setup — no cherry-picking. Record everything.</p>
-                                </div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="step-marker">4</div>
-                                <div class="step-content">
-                                    <h4>Analyze Results</h4>
-                                    <p>Calculate win rate, average R:R, max drawdown, profit factor, and expected value per trade.</p>
-                                </div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="step-marker">5</div>
-                                <div class="step-content">
-                                    <h4>Demo Forward Test</h4>
-                                    <p>3 consecutive profitable months on demo → Graduate to live with micro lots.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Common Mistakes -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>⚠️ Common Backtesting Mistakes</h3></div>
-                    <div class="card-body">
-                        <table class="premium-table">
-                            <thead><tr><th>❌ Mistake</th><th>✅ Fix</th></tr></thead>
-                            <tbody>
-                                <tr><td>Curve fitting (optimizing to past data)</td><td>Use out-of-sample data to validate</td></tr>
-                                <tr><td>Too few trades (&lt; 50)</td><td>Minimum 100 trades for statistics</td></tr>
-                                <tr><td>Cherry-picking setups</td><td>Take EVERY valid setup blindly</td></tr>
-                                <tr><td>Ignoring spread & slippage</td><td>Add 1-2 pips for realism</td></tr>
-                                <tr><td>Perfect hindsight entries</td><td>Use replay mode only</td></tr>
-                                <tr><td>Testing on one pair only</td><td>Test on 3-5 pairs</td></tr>
-                                <tr><td>Skipping demo after backtest</td><td>Always forward-test 3+ months</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Roadmap -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-header"><h3>🏆 Your Roadmap to Profitability</h3></div>
-                    <div class="card-body">
-                        <div class="roadmap">
-                            <div class="roadmap-phase">
-                                <div class="phase-header learn">
-                                    <span class="phase-icon">📚</span>
-                                    <h4>Phase 1: LEARN</h4>
-                                    <span class="phase-time">Month 1-2</span>
-                                </div>
-                                <ul>
-                                    <li>Master Sections 1-5</li>
-                                    <li>Study charts daily (no trading)</li>
-                                    <li>Pick ONE strategy</li>
-                                </ul>
-                            </div>
-                            <div class="roadmap-phase">
-                                <div class="phase-header backtest">
-                                    <span class="phase-icon">🔬</span>
-                                    <h4>Phase 2: BACKTEST</h4>
-                                    <span class="phase-time">Month 2-3</span>
-                                </div>
-                                <ul>
-                                    <li>100+ trades on history</li>
-                                    <li>Calculate statistics</li>
-                                    <li>Refine rules</li>
-                                </ul>
-                            </div>
-                            <div class="roadmap-phase">
-                                <div class="phase-header demo">
-                                    <span class="phase-icon">🎮</span>
-                                    <h4>Phase 3: DEMO</h4>
-                                    <span class="phase-time">Month 3-6</span>
-                                </div>
-                                <ul>
-                                    <li>Forward test on demo</li>
-                                    <li>Journal EVERY trade</li>
-                                    <li>3 profitable months = ready</li>
-                                </ul>
-                            </div>
-                            <div class="roadmap-phase">
-                                <div class="phase-header live">
-                                    <span class="phase-icon">💰</span>
-                                    <h4>Phase 4: LIVE</h4>
-                                    <span class="phase-time">Month 6-9</span>
-                                </div>
-                                <ul>
-                                    <li>Start with MICRO lots</li>
-                                    <li>Risk 0.5-1% per trade</li>
-                                    <li>Focus on execution</li>
-                                </ul>
-                            </div>
-                            <div class="roadmap-phase">
-                                <div class="phase-header scale">
-                                    <span class="phase-icon">🚀</span>
-                                    <h4>Phase 5: SCALE</h4>
-                                    <span class="phase-time">Month 9+</span>
-                                </div>
-                                <ul>
-                                    <li>Gradually increase size</li>
-                                    <li>Max 2% risk always</li>
-                                    <li>Consider prop firms</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Final Quote -->
-                <div class="content-card full-width animate-in">
-                    <div class="card-body" style="text-align: center; padding: 3rem;">
-                        <div class="big-quote final-quote">
-                            <p>"Consistency compounds.<br>Discipline wins."</p>
-                            <span>The market will always be here. There will always be another trade.<br>Your only job is to protect your capital and execute your plan.</span>
-                        </div>
-                        <div class="cover-badge" style="margin-top: 2rem;">© 2026 Forex Mastery Blueprint — Premium Edition</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
-
-    <script src="script.js"></script>
+    <script src="sales.js"></script>
 </body>
 </html>
