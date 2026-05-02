@@ -154,7 +154,7 @@ function toggleFaq(btn) {
 function initiatePayment() {
     // Guard: check if key has been configured
     if (!CONFIG.RAZORPAY_KEY_ID || CONFIG.RAZORPAY_KEY_ID.includes('REPLACE_WITH_YOUR_KEY')) {
-        alert('⚠️ Payment gateway not configured yet.\n\nTo enable payments:\n1. Sign up at razorpay.com\n2. Go to Settings → API Keys → Generate Key\n3. Paste your Key ID into sales.js (CONFIG.RAZORPAY_KEY_ID)');
+        alert('⚠️ Payment gateway not configured yet.');
         return;
     }
 
@@ -164,13 +164,34 @@ function initiatePayment() {
         return;
     }
 
-    // Collect buyer info
-    const name = prompt('Your Name:');
-    if (!name || !name.trim()) return;
-    const email = prompt('Your Email:');
-    if (!email || !email.trim()) return;
-    const phone = prompt('Your Phone (10 digits):');
-    if (!phone || !phone.trim()) return;
+    // Open premium checkout modal instead of prompt()
+    document.getElementById('checkoutForm').reset();
+    showModal('checkoutModal');
+    setTimeout(() => document.getElementById('coName').focus(), 300);
+}
+
+/* ─── Checkout Form Submit ─── */
+function submitCheckoutForm(e) {
+    e.preventDefault();
+
+    const name  = document.getElementById('coName').value.trim();
+    const email = document.getElementById('coEmail').value.trim();
+    const phone = document.getElementById('coPhone').value.trim();
+
+    if (!name || !email || !phone) return;
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        document.getElementById('coPhone').setCustomValidity('Enter a valid 10-digit Indian mobile number');
+        document.getElementById('coPhone').reportValidity();
+        return;
+    }
+    document.getElementById('coPhone').setCustomValidity('');
+
+    // Disable button to prevent double-submit
+    const btn = document.getElementById('coSubmitBtn');
+    btn.disabled = true;
+    btn.querySelector('span:nth-child(2)').textContent = 'Opening Payment...';
+
+    hideModal('checkoutModal');
 
     const options = {
         key: CONFIG.RAZORPAY_KEY_ID,
@@ -178,33 +199,32 @@ function initiatePayment() {
         currency: CONFIG.CURRENCY,
         name: CONFIG.MERCHANT_NAME,
         description: CONFIG.DESCRIPTION,
-        image: '',  // Add your logo URL here if available
+        image: '',
 
-        // ── Prefill buyer details ──
         prefill: {
-            name: name.trim(),
-            email: email.trim(),
-            contact: phone.trim(),
+            name,
+            email,
+            contact: phone,
         },
 
-        // ── Notes (stored in Razorpay dashboard) ──
         notes: {
             product: CONFIG.PRODUCT_NAME,
-            buyer_email: email.trim(),
+            buyer_email: email,
         },
 
-        // ── Theme ──
         theme: {
             color: CONFIG.THEME_COLOR,
         },
 
-        // ── Payment handlers ──
         handler: function (response) {
-            onPaymentSuccess(response, { name: name.trim(), email: email.trim(), phone: phone.trim() });
+            onPaymentSuccess(response, { name, email, phone });
         },
 
         modal: {
             ondismiss: function () {
+                // Re-enable button if user closes Razorpay
+                btn.disabled = false;
+                btn.querySelector('span:nth-child(2)').textContent = 'Pay ₹299 Securely';
                 console.log('Payment window closed by user');
             }
         }
@@ -212,17 +232,20 @@ function initiatePayment() {
 
     try {
         const rzp = new Razorpay(options);
-
         rzp.on('payment.failed', function (response) {
+            btn.disabled = false;
+            btn.querySelector('span:nth-child(2)').textContent = 'Pay ₹299 Securely';
             onPaymentFailed(response);
         });
-
         rzp.open();
     } catch (err) {
+        btn.disabled = false;
+        btn.querySelector('span:nth-child(2)').textContent = 'Pay ₹299 Securely';
         alert('Could not open payment gateway. Please refresh and try again.\n\nError: ' + err.message);
         console.error('Razorpay error:', err);
     }
 }
+
 
 /* ─── Payment Success ─── */
 function onPaymentSuccess(response, buyer) {
@@ -329,6 +352,8 @@ document.addEventListener('click', (e) => {
 
 // Make functions globally accessible
 window.initiatePayment = initiatePayment;
+window.submitCheckoutForm = submitCheckoutForm;
 window.scrollToPricing = scrollToPricing;
 window.toggleFaq = toggleFaq;
 window.accessCourse = accessCourse;
+

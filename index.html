@@ -474,6 +474,57 @@
         </div>
     </div>
 
-    <script src="sales.js?v=2"></script>
+    <!-- Checkout Info Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card checkout-card">
+            <button class="modal-close-btn" onclick="hideModal('checkoutModal')" aria-label="Close">✕</button>
+            <div class="checkout-header">
+                <div class="checkout-lock">🔒</div>
+                <h3>Secure Checkout</h3>
+                <p>Enter your details to proceed to payment</p>
+            </div>
+            <div class="checkout-price-badge">
+                <span class="co-original">₹1,999</span>
+                <span class="co-price">₹299</span>
+                <span class="co-tag">85% OFF</span>
+            </div>
+            <form class="checkout-form" id="checkoutForm" onsubmit="submitCheckoutForm(event)">
+                <div class="co-field">
+                    <label for="coName">Full Name</label>
+                    <div class="co-input-wrap">
+                        <span class="co-icon">👤</span>
+                        <input type="text" id="coName" placeholder="Your full name" required autocomplete="name">
+                    </div>
+                </div>
+                <div class="co-field">
+                    <label for="coEmail">Email Address</label>
+                    <div class="co-input-wrap">
+                        <span class="co-icon">✉️</span>
+                        <input type="email" id="coEmail" placeholder="you@email.com" required autocomplete="email">
+                    </div>
+                </div>
+                <div class="co-field">
+                    <label for="coPhone">Phone Number</label>
+                    <div class="co-input-wrap">
+                        <span class="co-icon">📱</span>
+                        <input type="tel" id="coPhone" placeholder="10-digit mobile number" required autocomplete="tel" maxlength="10" pattern="[6-9][0-9]{9}">
+                    </div>
+                </div>
+                <button type="submit" class="buy-btn btn-glow co-submit-btn" id="coSubmitBtn">
+                    <span class="buy-btn-icon">🔒</span>
+                    <span>Pay ₹299 Securely</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <div class="co-trust">
+                    <span>🔐 256-bit SSL</span>
+                    <span>⚡ Instant Access</span>
+                    <span>🇮🇳 Razorpay</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="sales.js?v=3"></script>
 </body>
 </html>
