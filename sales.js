@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CONFIG = {
-    RAZORPAY_KEY_ID: 'rzp_test_REPLACE_WITH_YOUR_KEY',  // ← REPLACE THIS with your Razorpay Key ID
+    RAZORPAY_KEY_ID: 'rzp_live_SkUV0mOG7Wkz3p',  // Live Key
     AMOUNT: 29900,          // 29900 paise = ₹299
     CURRENCY: 'INR',
     PRODUCT_NAME: 'Forex Mastery Blueprint',
