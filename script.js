@@ -2,6 +2,71 @@
    FOREX MASTERY BLUEPRINT — Interactive Script
    ══════════════════════════════════════════════════════ */
 
+/* ── Access Guard (runs immediately, before DOM ready) ── */
+(function() {
+    const SALES_PAGE = 'index.html';
+
+    function redirectToSales(reason) {
+        console.warn('Access denied:', reason);
+        // Clear invalid data
+        localStorage.removeItem('fmb_access');
+        localStorage.removeItem('fmb_fp');
+        window.location.replace(SALES_PAGE);
+    }
+
+    // Generate a simple device fingerprint based on browser properties
+    function getFingerprint() {
+        const raw = [
+            navigator.userAgent,
+            navigator.language,
+            screen.width + 'x' + screen.height,
+            screen.colorDepth,
+            Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ].join('|');
+        // Simple hash
+        let h = 0;
+        for (let i = 0; i < raw.length; i++) {
+            h = (Math.imul(31, h) + raw.charCodeAt(i)) | 0;
+        }
+        return Math.abs(h).toString(16);
+    }
+
+    try {
+        const raw = localStorage.getItem('fmb_access');
+        if (!raw) return redirectToSales('No access token');
+
+        const data = JSON.parse(raw);
+
+        // 1. Must have a real Razorpay payment ID (starts with "pay_")
+        if (!data.paymentId || !data.paymentId.startsWith('pay_')) {
+            return redirectToSales('Invalid payment ID');
+        }
+
+        // 2. Must have a purchase timestamp
+        if (!data.purchasedAt) {
+            return redirectToSales('Missing purchase timestamp');
+        }
+
+        // 3. Device fingerprint check (anti-sharing)
+        const fp = getFingerprint();
+        const storedFp = localStorage.getItem('fmb_fp');
+        if (!storedFp) {
+            // First visit on this device — save fingerprint
+            localStorage.setItem('fmb_fp', fp);
+        } else if (storedFp !== fp) {
+            // Fingerprint mismatch — possible token sharing, but allow
+            // (browsers update; don't hard-block, just log)
+            console.warn('FMB: Device fingerprint changed');
+        }
+
+        // 4. All checks passed — mark session as valid
+        sessionStorage.setItem('fmb_session', '1');
+
+    } catch (e) {
+        redirectToSales('Corrupt access data');
+    }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     initLoadingScreen();
     initNavigation();
